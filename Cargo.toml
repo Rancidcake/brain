@@ -1,0 +1,31 @@
+[package]
+name = "trackshift"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "trackshift"
+path = "src/main.rs"
+
+[dependencies]
+ort = "2.0.0-rc.10"
+ndarray = "0.15"
+thiserror = "1.0"
+anyhow = "1.0"
+parking_lot = "0.12"
+
+[profile.dev]
+opt-level = 1
+
+[profile.test]
+opt-level = 1
+
+# Note: base64ct dependency issue - see SETUP.md for solutions
+# The fix_base64ct.ps1 script patches the downloaded base64ct to use edition 2021
+
+[dev-dependencies]
+
+[[example]]
+name = "patchy_network_example"
+path = "examples/patchy_network_example.rs"
+
