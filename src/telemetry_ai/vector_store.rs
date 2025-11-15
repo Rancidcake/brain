@@ -21,9 +21,11 @@ impl SimpleVectorStore {
 
     /// Insert an embedding vector into the store
     pub fn insert(&mut self, embedding: &[f32]) -> Result<usize> {
-        if embedding.len() != self.dimension {
-            anyhow::bail!("Embedding dimension mismatch: expected {}, got {}", self.dimension, embedding.len());
-        }
+        // Production guard: validate embedding
+        crate::telemetry_ai::production_guard::ProductionGuard::validate_embedding(embedding, self.dimension)?;
+        
+        // Production guard: check capacity
+        crate::telemetry_ai::production_guard::ProductionGuard::check_embedding_store_capacity(self.embeddings.len())?;
         
         let id = self.next_id;
         self.next_id += 1;
@@ -92,7 +94,9 @@ impl SimpleVectorStore {
     /// Get the top-1 context embedding
     pub fn get_context(&self, embedding: &[f32; 128]) -> Result<[f32; 128]> {
         let results = self.query(embedding, 1)?;
-        Ok(results[0])
+        results.first()
+            .copied()
+            .ok_or_else(|| anyhow::anyhow!("No context results returned"))
     }
     
     pub fn len(&self) -> usize {

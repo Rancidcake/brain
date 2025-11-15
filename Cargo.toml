@@ -8,7 +8,7 @@ name = "trackshift"
 path = "src/main.rs"
 
 [dependencies]
-ort = "2.0.0-rc.10"
+ort = "1.16"
 ndarray = "0.15"
 thiserror = "1.0"
 anyhow = "1.0"
@@ -28,4 +28,12 @@ opt-level = 1
 [[example]]
 name = "patchy_network_example"
 path = "examples/patchy_network_example.rs"
+
+[[example]]
+name = "latency_benchmark"
+path = "examples/latency_benchmark.rs"
+
+[[example]]
+name = "content_priority_demo"
+path = "examples/content_priority_demo.rs"
 

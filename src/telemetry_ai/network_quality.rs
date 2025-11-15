@@ -22,7 +22,7 @@ pub enum NetworkAction {
 impl NetworkQuality {
     /// Assess network quality from metrics
     pub fn assess(metrics: &NetworkMetricsInput) -> Self {
-        let mut score = 1.0;
+        let mut score: f32 = 1.0;
         let mut issues = 0;
         
         // Factor 1: Packet Loss (major impact)
